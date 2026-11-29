@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jembatan Kiln — Angkut &amp; Runtuh</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Jembatan Kiln: bangun jembatan fisika di atas jurang lava dan antar muatan bara ke seberang"></canvas>
+
+<div id="hud">
+  <div id="level-name">Jurang Sempit</div>
+  <div id="budget">Anggaran: 1200 / 1200</div>
+  <div id="score">Skor: 0</div>
+</div>
+
+<div id="toolbar">
+  <span class="tb-label">Bahan:</span>
+  <button data-tool="wood" title="Balok kayu — murah, lentur (tombol 1)">Kayu</button>
+  <button data-tool="steel" title="Balok baja — mahal, kuat (tombol 2)">Baja</button>
+  <button data-tool="cable" title="Kabel — hanya menahan tarik (tombol 3)">Kabel</button>
+  <button data-tool="deck" title="Deck jalan — grip roda paling baik (tombol 4)">Deck</button>
+  <button data-tool="erase" title="Hapus balok — setengah biaya kembali (tombol E)">Hapus</button>
+  <span class="tb-sep"></span>
+  <button id="undo" title="Urungkan langkah terakhir (tombol U)">Urung</button>
+  <button id="test-load" title="Simulasi beban hantu: tampilkan peta tegangan">Uji Beban</button>
+  <span class="tb-sep"></span>
+  <label>Level <select id="level"></select></label>
+  <label>Kecepatan <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1"> <span id="speed-label">1.0×</span></label>
+  <span class="tb-sep"></span>
+  <button id="run" title="Jalankan gerobak (spasi)">Jalankan gerobak</button>
+  <button id="back-build" title="Kembali ke mode bangun (tombol B)">Mode bangun</button>
+  <button id="sound">Suara: nyala</button>
+</div>
+
+<p id="hint" role="status">Bangun jembatan dari tebing ke tebing, lalu jalankan gerobak.</p>
+
+<div id="banner" class="hidden">
+  <div id="banner-title">MUATAN SAMPAI</div>
+  <div id="banner-sub"></div>
+</div>
+
+<div id="title">
+  <h1>JEMBATAN KILN</h1>
+  <p class="tagline">Angkut &amp; Runtuh — jembatan fisika di atas jurang lava</p>
+  <p>Bangun jembatan dari kayu, baja, kabel dan deck. Setiap balok melentur,
+  memerah, lalu putus bila bebannya berlebihan. Antar semua muatan bara ke
+  seberang sebelum jembatanmu runtuh — atau sesudahnya, asal muatan sampai.</p>
+  <ul>
+    <li>Klik dua titik untuk memasang balok (grid 20 px, tombol 1–4 ganti bahan).</li>
+    <li><b>Uji Beban</b> menampilkan peta tegangan sebelum gerobak jalan.</li>
+    <li>Spasi menjalankan gerobak · U mengurung · B kembali membangun.</li>
+    <li>3 level: Jurang Sempit, Pilar Tengah, Jurang Lebar.</li>
+  </ul>
+  <button id="title-start">Mulai membangun</button>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
